@@ -5,6 +5,9 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDatabase } from "@/lib/projects-db";
+import { signIn } from "@/auth";
+import { AuthError } from "next-auth";
+import { auth } from "@/auth";
 
 // Validation rules shared by project forms
 const ProjectFormSchema = z.object({
@@ -69,9 +72,11 @@ export type State = {
 };
 
 // Restrict mutations to development
-function checkDevelopmentAccess() {
-  if (process.env.NODE_ENV !== "development") {
-    throw new Error("Project management is disabled.");
+async function checkDevelopmentAccess() {
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("Unauthorized. Please sign in.");
   }
 }
 
@@ -87,7 +92,7 @@ export async function createProject(
   prevState: State,
   formData: FormData
 ): Promise<State> {
-  checkDevelopmentAccess();
+  await checkDevelopmentAccess();
 
   const validatedFields = CreateProjectSchema.safeParse({
     title: formData.get("title"),
@@ -276,3 +281,24 @@ export async function deleteProject(id: number) {
   
   redirect("/projects");
 }
+
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData
+): Promise<string | undefined> {
+  try {
+    await signIn("credentials", formData);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case "CredentialsSignin":
+          return "Invalid email or password.";
+        default:
+          return "Something went wrong. Please try again.";
+      }
+    }
+
+    throw error;
+  }
+}
+
