@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/site-metadata";
+
+export const metadata: Metadata = createPageMetadata("School Projects", "Explore Emiliano Rivero’s academic software development and web programming projects.", "/projects/school");
+
 
 import ProjectList from "@/components/ProjectList";
 import { getProjects } from "@/lib/projects-db";

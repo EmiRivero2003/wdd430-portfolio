@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/site-metadata";
+
+export const metadata: Metadata = createPageMetadata("Projects", "Browse software projects by Emiliano Rivero, including Next.js, TypeScript, APIs, and PostgreSQL applications.", "/projects");
+
 
 import { Suspense } from "react";
 import ProjectList from "@/components/ProjectList";

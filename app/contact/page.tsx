@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/site-metadata";
+
+export const metadata: Metadata = createPageMetadata("Contact", "Connect with Emiliano Rivero about software development projects, collaboration, and opportunities.", "/contact");
+
 export default function ContactPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-16">

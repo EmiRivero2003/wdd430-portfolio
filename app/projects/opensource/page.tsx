@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/site-metadata";
+
+export const metadata: Metadata = createPageMetadata("Open Source Projects", "Discover open source software projects developed by Emiliano Rivero and available for collaboration.", "/projects/opensource");
+
 
 import ProjectList from "@/components/ProjectList";
 import { getProjects } from "@/lib/projects-db";

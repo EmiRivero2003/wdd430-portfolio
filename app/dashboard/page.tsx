@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Dashboard", description: "Private portfolio administration dashboard.", robots: { index: false, follow: false } };
+
 
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";

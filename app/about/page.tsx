@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/site-metadata";
+
+export const metadata: Metadata = createPageMetadata("About", "Learn about Emiliano Rivero, a software development student focused on backend development, API design, and databases.", "/about");
+
 import SkillCard from "@/components/SkillCard";
 
 const skills = [

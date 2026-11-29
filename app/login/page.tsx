@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Sign In", description: "Sign in to manage Emiliano Rivero’s portfolio.", robots: { index: false, follow: false } };
+
 import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
